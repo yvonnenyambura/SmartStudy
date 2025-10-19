@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block title %}Progress - SmartStudy{% endblock %}
+
+{% block content %}
+<h1>Your Study Progress</h1>
+<p>Track how much you've completed and what's pending.</p>
+
+
+<div class="progress-summary">
+    <p>Total Subjects: {{ total_subjects }}</p>
+    <p>Completed Subjects: {{ completed_subjects }}</p>
+    <p>Pending Subjects: {{ pending_subjects }}</p>
+</div>
+
+
+{% for subject in subjects %}
+<div class="subject-progress">
+    <h3>{{ subject.name }}</h3>
+    <div class="progress-bar">
+        <div class="progress-fill" style="width: {{ subject.percentage }}%"></div>
+    </div>
+    <p>{{ subject.percentage }}% completed</p>
+</div>
+{% endfor %}
+{% endblock %}

@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title %}Subjects - SmartStudy{% endblock %}
+
+{% block content %}
+<h1>Your Subjects</h1>
+<p>Manage the subjects you are studying.</p>
+
+
+<form method="POST" class="add-subject-form">
+    <input type="text" name="subject" placeholder="Enter new subject" required>
+    <button type="submit">Add Subject</button>
+</form>
+
+
+<ul class="subjects-list">
+    {% for subject in subjects %}
+        <li>{{ subject[1] }}</li>
+    {% else %}
+        <li>No subjects added yet.</li>
+    {% endfor %}
+</ul>
+{% endblock %}
